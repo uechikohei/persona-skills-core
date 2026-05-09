@@ -43,6 +43,8 @@
 
 ## References
 
+- Team: [Technical Writing Team](../../personas/teams/technical-writing.md)
+- Environment: [Technical Writing Environment](../../personas/environments/technical-writing.md)
 - Public roles: [personas](../../personas/README.md)
 - Source policy: [tools/source-policy](../../tools/source-policy/README.md)
 - Custom source routing: custom pack 側で提供する

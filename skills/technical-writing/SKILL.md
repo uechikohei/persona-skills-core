@@ -10,8 +10,9 @@ This skill is a thin runtime entrypoint for technical writing work.
 ## Start Here
 
 1. 実行手順として `../../workflows/editorial/technical-writing.md` を読む
-2. 担当 role は `../../personas/README.md` から必要なものだけ読む
-3. custom pack が提供する書籍、既存記事 inventory、session log が必要なら、その custom pack の source routing を読む
+2. team と進行ルールとして `../../personas/teams/technical-writing.md` と `../../personas/environments/technical-writing.md` を読む
+3. 担当 role は `../../personas/README.md` から必要なものだけ読む
+4. custom pack が提供する書籍、既存記事 inventory、session log が必要なら、その custom pack の source routing を読む
 
 ## Routing
 
