@@ -37,6 +37,8 @@
 
 ## References
 
+- Team: [Project Advisory Team](../../personas/teams/project-advisory.md)
+- Environment: [Project Advisory Environment](../../personas/environments/project-advisory.md)
 - Public roles: [personas](../../personas/README.md)
 - Source policy: [tools/source-policy](../../tools/source-policy/README.md)
 - Custom source routing: custom pack 側で提供する

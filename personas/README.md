@@ -40,6 +40,7 @@ Skill 固有の起動条件や成果物契約は `skills/<skill>/` に置きま�
 |---|---|---|
 | [Product Engineering Review Team](teams/product-engineering-review.md) | [Product Engineering Review Environment](environments/product-engineering-review.md) | 要件、UX、実装、設計、運用、安全性をまとめて確認する |
 | [Technical Writing Team](teams/technical-writing.md) | [Technical Writing Environment](environments/technical-writing.md) | 技術記事、README、設計メモ、公開用の技術文書を進める |
+| [Project Advisory Team](teams/project-advisory.md) | [Project Advisory Environment](environments/project-advisory.md) | 業務プロジェクト相談、証跡整理、関係者確認、次アクションを進める |
 
 ## Clean Core ルール
 
