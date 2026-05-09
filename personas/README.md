@@ -34,6 +34,12 @@ Skill 固有の起動条件や成果物契約は `skills/<skill>/` に置きま�
 | Editorial | `content-angle-strategist`, `reader-pulse-reviewer`, `technical-writer`, `brand-voice-reviewer`, `publication-gate-reviewer` |
 | Advisory | `evidence-organizer`, `stakeholder-mapper`, `brand-voice-reviewer`, `delivery-lead` |
 
+## Clean Persona Teams
+
+| Team | Environment | Use When |
+|---|---|---|
+| [Product Engineering Review Team](teams/product-engineering-review.md) | [Product Engineering Review Environment](environments/product-engineering-review.md) | 要件、UX、実装、設計、運用、安全性をまとめて確認する |
+
 ## Clean Core ルール
 
 - 著作権が絡む実キャラクター名、作品名、固有の口調を clean core に入れない

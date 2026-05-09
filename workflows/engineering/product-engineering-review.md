@@ -41,6 +41,8 @@
 
 ## References
 
+- Team: [Product Engineering Review Team](../../personas/teams/product-engineering-review.md)
+- Environment: [Product Engineering Review Environment](../../personas/environments/product-engineering-review.md)
 - Public roles: [personas](../../personas/README.md)
 - Source policy: [tools/source-policy](../../tools/source-policy/README.md)
 - Custom source routing: custom pack 側で提供する
