@@ -1,0 +1,99 @@
+# Persona Skills
+
+Persona Skills Core は、Codex / Claude Code から共通利用する clean skill library です。
+
+プロジェクトごとに skill や workflow を重複登録せず、グローバルな agent 設定からこの repository を参照できるようにします。agent は `skills/` の入口を読み、対応する `workflows/`、`personas/`、`tools/` を辿って作業します。
+
+## Status
+
+初期設計中です。
+
+この repository は clean core です。著作権が絡むキャラクター由来 persona、個人ローカル path、raw log、private source、PDF 本文は入れません。個人用 persona や環境設定は custom pack として別 repository で重ねます。
+
+## Concepts
+
+| 概念 | 役割 |
+|---|---|
+| Skill | Codex / Claude Code から見える入口。ユーザー依頼をどの workflow に渡すかを決める |
+| Workflow | skill を実行する運用手順書。確認順、担当 persona、成果物、停止条件を定義する |
+| Persona | 作業に必要な役割と判断観点を持つ仮想担当者 |
+| Tool | 複数 workflow で再利用する policy、checklist、script、template |
+| Custom Pack | 個人用 persona、environment、source routing を clean core に重ねる拡張 |
+
+## Flow
+
+```text
+ユーザー依頼
+  -> skills/<skill>/SKILL.md
+  -> workflows/<workflow>.md
+  -> personas/ と tools/
+  -> 成果物
+```
+
+`skills/` は runtime adapter です。実際の進行手順は `workflows/` に置きます。
+
+## Repository Layout
+
+```text
+skills/
+  technical-writing/
+  product-engineering-review/
+  project-advisory/
+workflows/
+personas/
+tools/
+scripts/
+tests/
+```
+
+## Core Skills
+
+| Skill | 対応する作業 |
+|---|---|
+| [technical-writing](skills/technical-writing/SKILL.md) | 技術記事、README、設計メモ、公開用の技術文書 |
+| [product-engineering-review](skills/product-engineering-review/SKILL.md) | 要件、UX、実装、設計、運用、安全性 review |
+| [project-advisory](skills/project-advisory/SKILL.md) | 業務プロジェクト相談、証跡整理、確認先、次アクション |
+
+## Focused Skills
+
+Core skill の途中から安全に開始できる場合だけ使う直行入口です。
+
+| Skill | 対応する作業 |
+|---|---|
+| [publication-review](skills/publication-review/SKILL.md) | draft がある状態から公開前 gate を行う |
+| [content-angle-research](skills/content-angle-research/SKILL.md) | 記事候補、切り口、読者価値、title / lead 素材を整理する |
+| [article-drafting](skills/article-drafting/SKILL.md) | 選定済みテーマから paragraph memo、outline、draft を作る |
+| [implementation-review](skills/implementation-review/SKILL.md) | diff や code path がある状態から実装レビューを行う |
+| [architecture-review](skills/architecture-review/SKILL.md) | design note や ADR がある状態から設計レビューを行う |
+| [security-governance-review](skills/security-governance-review/SKILL.md) | secret、権限、公開安全性、AI 利用を確認する |
+| [ops-readiness-review](skills/ops-readiness-review/SKILL.md) | リリース、監視、ログ、Runbook、rollback を確認する |
+| [stakeholder-alignment](skills/stakeholder-alignment/SKILL.md) | 確認先、確認順、合意形成、説明方針を整理する |
+| [meeting-action-review](skills/meeting-action-review/SKILL.md) | meeting note から決定事項、未決事項、TODO を整理する |
+
+## Initial Personas
+
+初期版では、著作権リスクのない汎用 persona / role lens を [personas/](personas/README.md) に置いています。今後、clean 用の架空 persona と team / environment をここへ追加します。
+
+## Bootstrap CLI
+
+初期 installer は、`~/.codex/AGENTS.md` と `~/.claude/CLAUDE.md` に managed reference block だけを入れます。Codex / Claude Code の native skill directory への install はまだ扱いません。
+
+書き込み操作は default dry-run です。実行時は `--apply` を明示します。
+
+```bash
+python3 scripts/persona-skills.py status
+python3 scripts/persona-skills.py install --dry-run
+python3 scripts/persona-skills.py install --apply
+python3 scripts/persona-skills.py uninstall --dry-run
+```
+
+検証では `--codex-path` と `--claude-path` で一時 fixture file を指定します。
+
+## Design Rules
+
+- skill は workflow へ routing する薄い入口にする
+- workflow に実行順、担当 persona、成果物、停止条件を書く
+- persona 本文は skill ごとに重複させない
+- local path、raw log、secret、PDF 本文は skill / workflow に書かない
+- 著作権が絡む実キャラクター由来 persona は clean core に入れない
+- custom persona、environment、PDF / local source routing は custom pack 側に置く
