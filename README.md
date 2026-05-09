@@ -72,7 +72,13 @@ Core skill の途中から安全に開始できる場合だけ使う直行入口
 
 ## Initial Personas
 
-初期版では、著作権リスクのない汎用 persona / role lens を [personas/](personas/README.md) に置いています。今後、clean 用の架空 persona と team / environment をここへ追加します。
+初期版では、著作権リスクのない汎用 persona / role lens と clean 用の架空 team / environment を [personas/](personas/README.md) に置いています。
+
+| Team | Use When |
+|---|---|
+| [Product Engineering Review Team](personas/teams/product-engineering-review.md) | 要件、UX、実装、設計、運用、安全性をまとめて確認する |
+| [Technical Writing Team](personas/teams/technical-writing.md) | 技術記事、README、設計メモ、公開用の技術文書を進める |
+| [Project Advisory Team](personas/teams/project-advisory.md) | 業務プロジェクト相談、証跡整理、関係者確認、次アクションを進める |
 
 ## Bootstrap CLI
 
@@ -94,6 +100,7 @@ python3 scripts/persona-skills.py uninstall --dry-run
 - skill は workflow へ routing する薄い入口にする
 - workflow に実行順、担当 persona、成果物、停止条件を書く
 - persona 本文は skill ごとに重複させない
+- team は persona の組み合わせ、environment は進行状態・会話契約・停止条件を定義する
 - local path、raw log、secret、PDF 本文は skill / workflow に書かない
 - 著作権が絡む実キャラクター由来 persona は clean core に入れない
 - custom persona、environment、PDF / local source routing は custom pack 側に置く

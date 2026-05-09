@@ -6,11 +6,11 @@ Workflow は、どの順番で確認し、どの persona が担当し、各ス�
 
 ## Core Workflows
 
-| Workflow | 用途 |
-|---|---|
-| [editorial/technical-writing.md](editorial/technical-writing.md) | 技術記事、README、設計メモ、公開用の技術文書 |
-| [engineering/product-engineering-review.md](engineering/product-engineering-review.md) | 要件、UX、実装、設計、運用、安全性 review |
-| [advisory/project-advisory.md](advisory/project-advisory.md) | 業務相談、証跡整理、確認先、リスク、次アクション |
+| Workflow | Team | 用途 |
+|---|---|---|
+| [editorial/technical-writing.md](editorial/technical-writing.md) | [Technical Writing Team](../personas/teams/technical-writing.md) | 技術記事、README、設計メモ、公開用の技術文書 |
+| [engineering/product-engineering-review.md](engineering/product-engineering-review.md) | [Product Engineering Review Team](../personas/teams/product-engineering-review.md) | 要件、UX、実装、設計、運用、安全性 review |
+| [advisory/project-advisory.md](advisory/project-advisory.md) | [Project Advisory Team](../personas/teams/project-advisory.md) | 業務相談、証跡整理、確認先、リスク、次アクション |
 
 ## Focused Workflows
 

@@ -8,9 +8,9 @@ Skill は作業本体を抱えません。ユーザー依頼を受け、対応�
 
 | Skill | Routing |
 |---|---|
-| [technical-writing](technical-writing/SKILL.md) | `workflows/editorial/technical-writing.md` |
-| [product-engineering-review](product-engineering-review/SKILL.md) | `workflows/engineering/product-engineering-review.md` |
-| [project-advisory](project-advisory/SKILL.md) | `workflows/advisory/project-advisory.md` |
+| [technical-writing](technical-writing/SKILL.md) | `workflows/editorial/technical-writing.md`, `personas/teams/technical-writing.md` |
+| [product-engineering-review](product-engineering-review/SKILL.md) | `workflows/engineering/product-engineering-review.md`, `personas/teams/product-engineering-review.md` |
+| [project-advisory](project-advisory/SKILL.md) | `workflows/advisory/project-advisory.md`, `personas/teams/project-advisory.md` |
 
 ## Focused Skills
 
@@ -31,6 +31,7 @@ Core skill の途中から安全に開始できる場合だけ使う直行入口
 ## 配置ルール
 
 - skill は「いつ起動するか」と「どの workflow を読むか」を定義する
+- core skill は対応する team / environment も読む
 - workflow の手順を skill に重複させない
 - persona 本文を skill ごとに重複させない
 - local path、raw log、PDF本文、secret は skill に書かない
