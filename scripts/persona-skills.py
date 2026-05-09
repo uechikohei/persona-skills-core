@@ -44,6 +44,17 @@ class OperationResult:
     error: str | None = None
 
 
+@dataclasses.dataclass(frozen=True)
+class SkillLinkResult:
+    name: str
+    source: Path
+    destination: Path
+    action: str
+    changed: bool
+    dry_run: bool
+    error: str | None = None
+
+
 class MarkerError(ValueError):
     """Raised when the managed marker block is malformed."""
 
@@ -93,6 +104,17 @@ def resolve_targets(args: argparse.Namespace) -> list[Target]:
     if args.target == "all":
         return [all_targets["codex"], all_targets["claude"]]
     return [all_targets[args.target]]
+
+
+def discover_skill_dirs(repo_root: Path) -> list[Path]:
+    skills_root = repo_root / "skills"
+    if not skills_root.exists():
+        return []
+    return sorted(
+        path
+        for path in skills_root.iterdir()
+        if path.is_dir() and (path / "SKILL.md").is_file()
+    )
 
 
 def get_metadata(repo_root: Path, version_override: str | None = None) -> BlockMetadata:
@@ -262,6 +284,22 @@ def print_operation_result(result: OperationResult) -> None:
         print(f"{result.target.name}: backup: {result.backup_path}")
 
 
+def print_skill_link_result(result: SkillLinkResult) -> None:
+    prefix = "[dry-run] " if result.dry_run else ""
+    if result.error:
+        print(
+            f"{result.name}: error: {result.error}: {result.destination}",
+            file=sys.stderr,
+        )
+        return
+
+    changed_text = "changed" if result.changed else "unchanged"
+    print(
+        f"{result.name}: {prefix}{result.action}; {changed_text}: "
+        f"{result.destination} -> {result.source}"
+    )
+
+
 def apply_to_targets(
     targets: list[Target],
     transform,
@@ -391,6 +429,158 @@ def command_update(args: argparse.Namespace) -> int:
     return command_refresh(args, "update reference block")
 
 
+def resolve_codex_skills_path(args: argparse.Namespace) -> Path:
+    if args.codex_skills_path:
+        return resolve_path(args.codex_skills_path)
+    home = resolve_path(args.home) if args.home else Path.home()
+    return home / ".codex" / "skills"
+
+
+def link_points_to(destination: Path, source: Path) -> bool:
+    if not destination.is_symlink():
+        return False
+    try:
+        return destination.resolve(strict=False) == source.resolve(strict=False)
+    except OSError:
+        return False
+
+
+def command_install_codex_skills(args: argparse.Namespace) -> int:
+    repo_root = resolve_path(args.repo_root)
+    destination_root = resolve_codex_skills_path(args)
+    skill_dirs = discover_skill_dirs(repo_root)
+
+    if not skill_dirs:
+        print(f"codex-skills: no skills found under {repo_root / 'skills'}")
+        return 1
+
+    exit_code = 0
+    if not args.dry_run:
+        destination_root.mkdir(parents=True, exist_ok=True)
+
+    for source in skill_dirs:
+        destination = destination_root / source.name
+        result = install_skill_symlink(source, destination, args.dry_run)
+        print_skill_link_result(result)
+        if result.error:
+            exit_code = 1
+
+    return exit_code
+
+
+def install_skill_symlink(
+    source: Path,
+    destination: Path,
+    dry_run: bool,
+) -> SkillLinkResult:
+    if link_points_to(destination, source):
+        return SkillLinkResult(
+            name=source.name,
+            source=source,
+            destination=destination,
+            action="install Codex skill symlink",
+            changed=False,
+            dry_run=dry_run,
+        )
+
+    if destination.exists() or destination.is_symlink():
+        return SkillLinkResult(
+            name=source.name,
+            source=source,
+            destination=destination,
+            action="install Codex skill symlink",
+            changed=False,
+            dry_run=dry_run,
+            error="destination already exists and is not managed by this repo",
+        )
+
+    if not dry_run:
+        destination.symlink_to(source, target_is_directory=True)
+
+    return SkillLinkResult(
+        name=source.name,
+        source=source,
+        destination=destination,
+        action="install Codex skill symlink",
+        changed=True,
+        dry_run=dry_run,
+    )
+
+
+def command_uninstall_codex_skills(args: argparse.Namespace) -> int:
+    repo_root = resolve_path(args.repo_root)
+    destination_root = resolve_codex_skills_path(args)
+    skill_dirs = discover_skill_dirs(repo_root)
+
+    exit_code = 0
+    for source in skill_dirs:
+        destination = destination_root / source.name
+        result = uninstall_skill_symlink(source, destination, args.dry_run)
+        print_skill_link_result(result)
+        if result.error:
+            exit_code = 1
+
+    return exit_code
+
+
+def uninstall_skill_symlink(
+    source: Path,
+    destination: Path,
+    dry_run: bool,
+) -> SkillLinkResult:
+    if link_points_to(destination, source):
+        if not dry_run:
+            destination.unlink()
+        return SkillLinkResult(
+            name=source.name,
+            source=source,
+            destination=destination,
+            action="uninstall Codex skill symlink",
+            changed=True,
+            dry_run=dry_run,
+        )
+
+    if not destination.exists() and not destination.is_symlink():
+        return SkillLinkResult(
+            name=source.name,
+            source=source,
+            destination=destination,
+            action="uninstall Codex skill symlink",
+            changed=False,
+            dry_run=dry_run,
+        )
+
+    return SkillLinkResult(
+        name=source.name,
+        source=source,
+        destination=destination,
+        action="uninstall Codex skill symlink",
+        changed=False,
+        dry_run=dry_run,
+        error="destination exists but is not a symlink to this repo",
+    )
+
+
+def command_codex_skills_status(args: argparse.Namespace) -> int:
+    repo_root = resolve_path(args.repo_root)
+    destination_root = resolve_codex_skills_path(args)
+    skill_dirs = discover_skill_dirs(repo_root)
+    exit_code = 0
+
+    print(f"codex skills path: {destination_root}")
+    for source in skill_dirs:
+        destination = destination_root / source.name
+        if link_points_to(destination, source):
+            status = "linked"
+        elif destination.exists() or destination.is_symlink():
+            status = "conflict"
+            exit_code = 1
+        else:
+            status = "absent"
+        print(f"  {source.name}: {status}")
+    return exit_code
+
+
 def add_target_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--target",
@@ -443,6 +633,17 @@ def add_write_arguments(
         )
 
 
+def add_codex_skill_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--home",
+        help="home directory used for default Codex skills path",
+    )
+    parser.add_argument(
+        "--codex-skills-path",
+        help="override Codex skills directory path",
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="persona-skills",
@@ -491,6 +692,29 @@ def build_parser() -> argparse.ArgumentParser:
     add_target_arguments(upgrade)
     add_write_arguments(upgrade, include_version=True)
     upgrade.set_defaults(func=command_update)
+
+    codex_status = subparsers.add_parser(
+        "codex-skills-status",
+        help="show native Codex skill symlink status",
+    )
+    add_codex_skill_arguments(codex_status)
+    codex_status.set_defaults(func=command_codex_skills_status)
+
+    codex_install = subparsers.add_parser(
+        "install-codex-skills",
+        help="symlink repo skills into the native Codex skills directory",
+    )
+    add_codex_skill_arguments(codex_install)
+    add_write_arguments(codex_install)
+    codex_install.set_defaults(func=command_install_codex_skills)
+
+    codex_uninstall = subparsers.add_parser(
+        "uninstall-codex-skills",
+        help="remove native Codex skill symlinks created from this repo",
+    )
+    add_codex_skill_arguments(codex_uninstall)
+    add_write_arguments(codex_uninstall)
+    codex_uninstall.set_defaults(func=command_uninstall_codex_skills)
 
     return parser
 

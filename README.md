@@ -82,7 +82,10 @@ Core skill の途中から安全に開始できる場合だけ使う直行入口
 
 ## Bootstrap CLI
 
-初期 installer は、`~/.codex/AGENTS.md` と `~/.claude/CLAUDE.md` に managed reference block だけを入れます。Codex / Claude Code の native skill directory への install はまだ扱いません。
+CLI は2種類の設定を扱います。
+
+- `~/.codex/AGENTS.md` と `~/.claude/CLAUDE.md` に Persona Skills の参照 block を入れる
+- Codex native skill として使うため、`skills/` 配下の各 skill を `~/.codex/skills/` へ symlink する
 
 書き込み操作は default dry-run です。実行時は `--apply` を明示します。
 
@@ -93,7 +96,19 @@ python3 scripts/persona-skills.py install --apply
 python3 scripts/persona-skills.py uninstall --dry-run
 ```
 
+Codex native skill の登録状態は次で確認します。
+
+```bash
+python3 scripts/persona-skills.py codex-skills-status
+python3 scripts/persona-skills.py install-codex-skills --dry-run
+python3 scripts/persona-skills.py install-codex-skills --apply
+python3 scripts/persona-skills.py uninstall-codex-skills --dry-run
+```
+
 検証では `--codex-path` と `--claude-path` で一時 fixture file を指定します。
+Codex skill symlink の検証では `--codex-skills-path` で一時 directory を指定します。
+
+Claude Code はこの段階では `CLAUDE.md` の参照 block から repository を辿ります。Claude Code 側に native skill directory を登録する処理は、仕様が固まった段階で追加します。
 
 ## Design Rules
 
