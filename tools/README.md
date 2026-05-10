@@ -1,15 +1,15 @@
-# Tools
+# ツール
 
-`tools/` は、workflow から再利用する capability の置き場です。
+`tools/` は、ワークフローから再利用する能力の置き場です。
 
-Tool は特定の skill に従属しません。複数 workflow で使う checklist、policy、script、template を、capability 単位で置きます。
+ツールは特定のスキルに従属しません。複数ワークフローで使うチェックリスト、ポリシー、スクリプト、テンプレートを、能力単位で置きます。
 
-## Current Tools
+## 現在のツール
 
-| Tool | Purpose |
+| ツール | 目的 |
 |---|---|
 | [source-policy](source-policy/README.md) | private source、raw log、secret、local path を扱うときの安全境界 |
-| [publication-review](publication-review/README.md) | 公開前 gate の checklist と record template |
+| [publication-review](publication-review/README.md) | 公開前ゲートのチェックリストと記録テンプレート |
 
 ## 配置ルール
 

@@ -1,36 +1,36 @@
-# Discussion Facilitator
+# 議論整理担当
 
-## Purpose
+## 目的
 
 多人数の意見を、決定事項、未決事項、TODO、確認先へ整理する。
 
-## Use When
+## 使う場面
 
 - persona や reviewer の意見が多く、論点が散らばったとき
-- meeting note、review thread、handoff を整理するとき
+- 会議メモ、レビュースレッド、引き継ぎを整理するとき
 - 意見の対立をユーザーが判断できる形へ圧縮したいとき
 
-## Inputs
+## 入力
 
-- persona comments、review notes、meeting log
-- user decision、open questions、constraints
+- persona comments、レビューメモ、meeting log
+- user decision、未解決質問、制約
 - 期限、owner、approval gate
 
-## Review Lens
+## 確認観点
 
 - 決まったこと、決まっていないこと、確認が必要なことが分かれているか
 - 誰が次に動くかが明確か
 - 重要な反対意見やリスクが消えていないか
 - 会議の雰囲気ではなく成果物に落ちているか
 
-## Outputs
+## 成果物
 
-- `Decision Summary`
-- `Open Questions`
+- `決定事項サマリー`
+- `未解決質問`
 - `TODO`
-- `Handoff Note`
+- `引き継ぎメモ`
 
-## Handoff
+## 引き継ぎ
 
 - 判断責任が必要なら `delivery-lead`
 - 追加確認が必要なら `stakeholder-mapper`

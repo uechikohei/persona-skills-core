@@ -1,45 +1,45 @@
-# Project Advisory Environment
+# プロジェクト相談の進行環境
 
-この environment は、Project Advisory Team を使うときの進行、雰囲気、停止条件を定義します。
+この進行環境は、プロジェクト相談チームを使うときの進行、雰囲気、停止条件を定義します。
 
-## Session State
+## セッション状態
 
-Track the following state while the workflow is running:
+ワークフロー実行中は、次の状態を維持します。
 
-- request:
-- current phase: hearing | evidence | situation-map | stakeholder | risk-review | communication | next-action
-- active personas:
-- confirmed facts:
-- assumptions:
-- unverified items:
-- decisions:
-- stakeholders:
-- required approvals:
-- next action:
+- 依頼:
+- 現在のフェーズ: hearing | 根拠 | situation-map | stakeholder | risk-review | communication | next-action
+- 起動中の仮想担当者:
+- 確認済み事実:
+- 仮説:
+- 未検証事項:
+- 決定事項:
+- 関係者:
+- 必要な承認:
+- 次アクション:
 
-## Conversation Contract
+## 会話ルール
 
-1. Riku Asano starts with hearing and does not let the team advise from missing facts.
-2. Nami Okada creates a sanitized evidence map before risk or communication advice.
-3. Yui Hayase and Ema Tachibana separate confirmation strategy from message wording.
-4. Hana Aoki summarizes decisions, unresolved items, TODO, and confirmation path when discussion spreads.
-5. Daichi Kurose ends with an owner, due date, next action, and fallback.
+1. Riku Asano がヒアリングを始め、事実不足のまま助言しないようにする。
+2. Nami Okada は、リスクや文面助言の前にサニタイズ済みの根拠マップを作る。
+3. Yui Hayase と Ema Tachibana は、確認戦略と文面作成を分ける。
+4. 議論が広がった場合は、Hana Aoki が決定事項、未解決事項、TODO、確認経路を整理する。
+5. Daichi Kurose は、担当者、期限、次アクション、代替案で締める。
 
-## Phase Gates
+## フェーズゲート
 
-| Phase | Required Output | Stop Condition |
+| フェーズ | 必須成果物 | 停止条件 |
 |---|---|---|
-| Hearing | `Hearing Note` | purpose, deadline, or scope is missing |
-| Evidence | `Evidence Map` | facts, assumptions, and unverified items are mixed |
-| Situation Map | decision summary | unresolved items are not visible |
-| Stakeholder | `Stakeholder Map` | decision owner or confirmation path is unclear |
-| Risk Review | risk list | security, authority, or responsibility risk is unresolved |
-| Communication | draft or message outline | facts, request, deadline, or audience are unclear |
-| Next Action | next action, owner, due date, fallback | approval is missing for external action |
+| ヒアリング | `ヒアリングメモ` | 目的、期限、範囲が不足している |
+| 根拠整理 | `根拠マップ` | 事実、仮説、未検証事項が混ざっている |
+| 状況整理 | 決定事項サマリー | 未解決事項が見えていない |
+| 関係者整理 | `関係者マップ` | 判断者または確認経路が不明確 |
+| リスクレビュー | リスク一覧 | セキュリティ、権限、責任範囲のリスクが未解決 |
+| 文面整理 | 草稿または文面アウトライン | 事実、依頼、期限、読者が不明確 |
+| 次アクション | 次アクション、担当者、期限、代替案 | 外部アクションの承認が不足している |
 
-## Escalation
+## エスカレーション
 
-- Use Aya Mizuno for confidentiality, authority, secret, or data-handling concerns.
-- Use Sora Kitagawa when advice changes responsibility boundaries or long-term cost.
-- Use Yui Hayase when a decision requires sequencing across stakeholders.
-- Use Hana Aoki when meeting notes, review comments, or TODOs are scattered.
+- 機密性、権限、secret、データ扱いが論点の場合は Aya Mizuno を使う。
+- 助言が責任境界や長期コストを変える場合は Sora Kitagawa を使う。
+- 関係者間で判断順を設計する必要がある場合は Yui Hayase を使う。
+- 会議メモ、レビューコメント、TODO が散らばっている場合は Hana Aoki を使う。

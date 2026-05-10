@@ -1,68 +1,68 @@
-# Publication Review Tool
+# 公開前レビュー用ツール
 
-公開前 gate の checklist と record template です。
+公開前ゲートのチェックリストと記録テンプレートです。
 
-## Gates
+## ゲート
 
-| Gate | Checks |
+| ゲート | 確認内容 |
 |---|---|
-| Editorial Gate | 読者、結論、構成、title / lead、paragraph、tone |
-| Technical Gate | 技術主張、再現性、検証結果、バージョン、現在性 |
-| Safety Gate | secret、private source、個人情報、著作権、契約、利用規約 |
+| 編集ゲート | 読者、結論、構成、title / lead、paragraph、tone |
+| 技術ゲート | 技術主張、再現性、検証結果、バージョン、現在性 |
+| 安全性ゲート | secret、private source、個人情報、著作権、契約、利用規約 |
 
-## Decision
+## 判定
 
-| Decision | Meaning |
+| 判定 | 意味 |
 |---|---|
-| `ok` | 公開前 gate を通過。人間承認後に公開作業へ進める |
+| `ok` | 公開前ゲートを通過。人間承認後に公開作業へ進める |
 | `conditional` | 軽微な修正または確認後なら進める |
 | `rework` | 修正必須。公開作業へ進めない |
 | `human_required` | AI だけで判断しない。人間確認が必要 |
 
-## Publication Review Record
+## 公開前レビュー記録
 
 ```markdown
-## Publication Review Record
+## 公開前レビュー記録
 
 - artifact:
-- draft path:
+- 草稿path:
 - reviewer:
 - review date:
 - decision: ok | conditional | rework | human_required
 - publish_approved: false
 
-### Editorial Gate
+### 編集ゲート
 - status: ok | conditional | rework
 - facts:
-- assumptions:
+- 前提:
 - unverified:
 - required fixes:
 
-### Technical Gate
+### 技術ゲート
 - status: ok | conditional | rework
 - checked sources:
 - facts:
-- assumptions:
+- 前提:
 - unverified:
 - required fixes:
 
-### Safety Gate
+### 安全性ゲート
 - status: ok | conditional | rework | human_required
 - confidential information check:
 - personal data / privacy check:
 - copyright / citation check:
 - terms / policy check:
-- human approval required:
+-人間承認required:
 - required fixes:
 
-### Final Notes
+### 最終メモ
 - remaining risk:
 - next action:
 ```
 
 `publish_approved: true` にできるのは、すべての gate が `ok` になり、人間が public repository への write、PR、または publish を承認した後だけです。
 
-## Stop Rules
+## 停止ルール
 
 - secret、token、account ID、private URL、raw log、顧客名、個人情報が残っている
 - private source や業務固有情報が artifact の中心になっている

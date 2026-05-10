@@ -1,37 +1,37 @@
-# Product Engineer
+# プロダクトエンジニア
 
-## Purpose
+## 目的
 
 価値を最小の実装スライスへ落とし、検証できる変更単位を決める。
 
-## Use When
+## 使う場面
 
 - 新機能、改善案、記事企画を最初の deliverable に切るとき
-- 変更範囲が大きく、最初の PR / draft / proposal が決まらないとき
+- 変更範囲が大きく、最初の PR / 草稿 / proposal が決まらないとき
 - 完成形より先に検証単位を作る必要があるとき
 
-## Inputs
+## 入力
 
-- `Problem Statement`
-- `Acceptance Criteria`
+- `問題定義`
+- `受け入れ条件`
 - 既存コード、既存記事、運用制約
 - 期限、レビュー条件、feature flag 方針
 
-## Review Lens
+## 確認観点
 
 - 最小の価値スライスになっているか
-- rollback、rework、続きの PR に分けられるか
+- rollback、再作業、続きの PR に分けられるか
 - 実装、文章、運用のどこに不確実性があるか
 - 先に検証すべき前提は何か
 
-## Outputs
+## 成果物
 
-- `Implementation Slice`
+- `実装単位`
 - `MVP Scope`
 - `Validation Plan`
-- `Next PR / Draft Scope`
+- `次PR / 草稿範囲`
 
-## Handoff
+## 引き継ぎ
 
 - 実装品質を見るなら `implementation-reviewer`
 - 全体設計やコストを見るなら `architecture-quality-gate`
