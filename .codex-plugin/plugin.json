@@ -1,0 +1,40 @@
+{
+  "name": "persona-skills",
+  "version": "0.1.0",
+  "description": "Persona-driven review, writing, engineering, and advisory workflows for Codex.",
+  "author": {
+    "name": "Kohei Uechi",
+    "url": "https://github.com/uechikohei"
+  },
+  "homepage": "https://github.com/uechikohei/persona-skills",
+  "repository": "https://github.com/uechikohei/persona-skills",
+  "license": "MIT",
+  "keywords": [
+    "persona",
+    "skills",
+    "technical-writing",
+    "product-engineering",
+    "review",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Persona Skills",
+    "shortDescription": "Persona-driven review and writing workflows",
+    "longDescription": "Use Persona Skills to guide technical writing, product engineering review, project advisory, publication review, and focused engineering checks through reusable persona-driven workflows.",
+    "developerName": "Kohei Uechi",
+    "category": "Coding",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/uechikohei/persona-skills",
+    "defaultPrompt": [
+      "Use Persona Skills to review this README",
+      "Use Persona Skills for product engineering review",
+      "Use Persona Skills to draft a technical article"
+    ],
+    "brandColor": "#2563EB",
+    "screenshots": []
+  }
+}

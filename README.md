@@ -85,7 +85,9 @@ Core skill の途中から安全に開始できる場合だけ使う直行入口
 CLI は2種類の設定を扱います。
 
 - `~/.codex/AGENTS.md` と `~/.claude/CLAUDE.md` に Persona Skills の参照 block を入れる
-- Codex native skill として使うため、`skills/` 配下の各 skill を `~/.codex/skills/` へ symlink する
+- Codex plugin として使うため、local plugin / marketplace / config を設定する
+- 互換確認用に、`skills/` 配下の各 skill を `~/.codex/skills/` へ symlink する
+- Claude Code の slash skill として使うため、`skills/` 配下の各 skill を `~/.claude/skills/` へ symlink する
 
 書き込み操作は default dry-run です。実行時は `--apply` を明示します。
 
@@ -96,7 +98,43 @@ python3 scripts/persona-skills.py install --apply
 python3 scripts/persona-skills.py uninstall --dry-run
 ```
 
-Codex native skill の登録状態は次で確認します。
+Codex plugin として登録する場合は、repo root を local plugin として symlink し、personal marketplace と `~/.codex/config.toml` に登録します。
+
+```bash
+python3 scripts/persona-skills.py codex-plugin-status
+python3 scripts/persona-skills.py install-codex-plugin --dry-run
+python3 scripts/persona-skills.py install-codex-plugin --apply
+python3 scripts/persona-skills.py uninstall-codex-plugin --dry-run
+```
+
+Codex での通常セットアップは次です。
+
+```bash
+python3 scripts/persona-skills.py install-codex-plugin --apply
+python3 scripts/persona-skills.py codex-plugin-status
+```
+
+期待値:
+
+- `manifest: present`
+- `plugin symlink: linked`
+- `plugin cache symlink: linked`
+- `marketplace entry: present`
+- `config marketplace: present`
+- `config plugin: enabled`
+
+Codex の `/` は slash command 一覧であり、Persona Skills の一覧確認には使いません。Codex で明示呼び出し UX を確認する場合は、plugin 登録後に Codex を再起動し、入力欄で `$` を押して skill mention 候補を開きます。
+
+```text
+$
+```
+
+期待値:
+
+- `persona-skills:technical-writing` などの Persona Skills が候補に出る
+- 選択後、対象 skill の `SKILL.md` が読まれる
+
+Codex skill directory への symlink 登録状態は次で確認します。これは skill discovery の互換確認用です。
 
 ```bash
 python3 scripts/persona-skills.py codex-skills-status
@@ -105,10 +143,48 @@ python3 scripts/persona-skills.py install-codex-skills --apply
 python3 scripts/persona-skills.py uninstall-codex-skills --dry-run
 ```
 
-検証では `--codex-path` と `--claude-path` で一時 fixture file を指定します。
-Codex skill symlink の検証では `--codex-skills-path` で一時 directory を指定します。
+Claude Code で `/skill-name` として呼び出す場合は、native skill directory へ symlink 登録します。
 
-Claude Code はこの段階では `CLAUDE.md` の参照 block から repository を辿ります。Claude Code 側に native skill directory を登録する処理は、仕様が固まった段階で追加します。
+```bash
+python3 scripts/persona-skills.py claude-skills-status
+python3 scripts/persona-skills.py install-claude-skills --dry-run
+python3 scripts/persona-skills.py install-claude-skills --apply
+python3 scripts/persona-skills.py uninstall-claude-skills --dry-run
+```
+
+Claude Code での通常セットアップは次です。
+
+```bash
+python3 scripts/persona-skills.py install-claude-skills --apply
+python3 scripts/persona-skills.py claude-skills-status
+```
+
+期待値:
+
+- `technical-writing: linked`
+- 他の Persona Skills も `linked`
+- `conflict` が出ない
+
+Claude Code では、登録後に Claude Code を再起動し、入力欄で `/` を押して slash skill 候補を開きます。
+
+```text
+/
+```
+
+期待値:
+
+- `/technical-writing` が候補に出る
+- `/product-engineering-review` など他の Persona Skills も候補に出る
+
+最小動作確認プロンプト:
+
+```text
+technical-writing を使って、READMEレビューの進め方を提案してください。
+参照した Persona Skills のローカルpathも2件以上書いてください。
+```
+
+検証では `--codex-path` と `--claude-path` で一時 fixture file を指定します。
+Codex plugin / skill symlink、Claude Code skill symlink の検証では `--home`、`--codex-plugin-path`、`--codex-plugin-cache-path`、`--codex-skills-path`、`--claude-skills-path` で一時 directory を指定します。
 
 ## Design Rules
 
