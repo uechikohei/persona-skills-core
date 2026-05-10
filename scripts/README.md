@@ -1,10 +1,10 @@
-# Scripts
+# スクリプト
 
-Persona Skills の local tooling を置きます。
+Persona Skills のローカル支援ツールを置きます。
 
 ## `persona-skills.py`
 
-Persona Skills の参照 block、Codex plugin setup、Codex / Claude Code skill directory symlink を管理する bootstrap CLI です。
+Persona Skills の参照ブロック、Codex plugin 設定、Codex / Claude Code のスキルディレクトリ symlink を管理する bootstrap CLI です。
 
 書き込み操作は default dry-run です。実際に反映するときは `--apply` を明示します。
 
@@ -15,7 +15,7 @@ python3 scripts/persona-skills.py install --apply
 python3 scripts/persona-skills.py uninstall --dry-run
 ```
 
-Codex plugin として登録する場合は、repo root を local plugin として symlink し、
+Codex plugin として登録する場合は、リポジトリ root を local plugin として symlink し、
 personal marketplace と `~/.codex/config.toml` に登録します。
 
 ```bash
@@ -35,7 +35,7 @@ python3 scripts/persona-skills.py install-codex-skills --apply
 python3 scripts/persona-skills.py uninstall-codex-skills --dry-run
 ```
 
-Claude Code の slash skill として登録する場合は、native skill directory へ
+Claude Code のスラッシュスキルとして登録する場合は、ネイティブ skill directory へ
 symlink します。
 
 ```bash

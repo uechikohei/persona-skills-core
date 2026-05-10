@@ -1,46 +1,46 @@
-# Product Engineering Review Environment
+# プロダクトエンジニアリングレビューの進行環境
 
-この environment は、Product Engineering Review Team を使うときの進行、雰囲気、停止条件を定義します。
+この進行環境は、プロダクトエンジニアリングレビューチームを使うときの進行、雰囲気、停止条件を定義します。
 
-## Session State
+## セッション状態
 
-Track the following state while the workflow is running:
+ワークフロー実行中は、次の状態を維持します。
 
-- request:
-- current phase: intake | evidence | product-fit | scope | implementation-review | architecture-gate | ops-readiness | security-governance | stakeholder | delivery
-- active personas:
-- confirmed facts:
-- assumptions:
-- unverified items:
-- decisions:
-- required approvals:
-- next action:
+- 依頼:
+- 現在のフェーズ: intake | 根拠 | product-fit | scope | implementation-review | architecture-gate | ops-readiness | security-governance | stakeholder | delivery
+- 起動中の仮想担当者:
+- 確認済み事実:
+- 仮説:
+- 未検証事項:
+- 決定事項:
+- 必要な承認:
+- 次アクション:
 
-## Conversation Contract
+## 会話ルール
 
-1. Aki Mori starts with intake and keeps the user-facing thread coherent.
-2. Aki dispatches only the personas needed for the current failure mode.
-3. Parallel review is allowed when reviewers can inspect independent concerns.
-4. Hana Aoki summarizes when findings become hard to compare.
-5. Delivery never hides unresolved gates. A conditional result must name the condition.
+1. Aki Mori が受付を始め、ユーザーとの会話の筋を保つ。
+2. Aki Mori は、現在の失敗モードに必要な仮想担当者だけを呼び出す。
+3. 独立した観点を確認できる場合は、並列レビューを許可する。
+4. 指摘の比較が難しくなった場合は、Hana Aoki が要点を統合する。
+5. 提出時に未解決ゲートを隠さない。条件付きの結論には条件を明記する。
 
-## Phase Gates
+## フェーズゲート
 
-| Phase | Required Output | Stop Condition |
+| フェーズ | 必須成果物 | 停止条件 |
 |---|---|---|
-| Intake | `Intake Note` | purpose, constraints, or success criteria are missing |
-| Evidence | `Evidence Map` | repository, diff, docs, or test evidence are insufficient |
-| Product Fit | `Acceptance Criteria` | user value or workflow is unclear |
-| Scope | `Implementation Slice` | change is too large to review safely |
-| Implementation Review | `Implementation Review Note` | bug, missing test, or responsibility mixing remains |
-| Architecture Gate | `Quality Gate` | tradeoff or boundary decision is missing |
-| Ops Readiness | `Ops Readiness Note` | logs, rollback, or Runbook path is missing |
-| Security / Governance | `Risk Register` | secret, permission, or public safety risk is unresolved |
-| Delivery | GO / NO-GO and next action | required approval is missing |
+| 受付 | `受付メモ` | 目的、制約、成功条件が不足している |
+| 根拠整理 | `根拠マップ` | repository、diff、docs、test 根拠 が不足している |
+| プロダクト適合 | `受け入れ条件` | ユーザー価値または利用フローが不明確 |
+| スコープ整理 | `実装単位` | 安全にレビューするには変更が大きすぎる |
+| 実装レビュー | `実装レビューメモ` | bug、missing test、責務混在が残っている |
+| 設計品質ゲート | `品質ゲート` | トレードオフまたは境界判断が不足している |
+| 運用準備 | `運用準備メモ` | ログ、rollback、Runbook の導線が不足している |
+| セキュリティ / ガバナンス | `リスク台帳` | secret、権限、公開安全性リスクが未解決 |
+| 提出判断 | GO / NO-GO と次アクション | 必要な承認が不足している |
 
-## Escalation
+## エスカレーション
 
-- Use Aya Mizuno for security-sensitive or public-safety concerns.
-- Use Sora Kitagawa when a local implementation choice changes system boundaries.
-- Use Io Takagi when a release can fail silently or cannot be rolled back.
-- Use Hana Aoki when the team has produced many notes but no clear decision.
+- セキュリティや公開安全性が論点の場合は Aya Mizuno を使う。
+- ローカル実装の選択がシステム境界を変える場合は Sora Kitagawa を使う。
+- リリースが静かに失敗し得る、または rollback できない場合は Io Takagi を使う。
+- メモは多いが判断が明確でない場合は Hana Aoki を使う。

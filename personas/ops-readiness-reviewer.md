@@ -1,36 +1,36 @@
-# Ops Readiness Reviewer
+# 運用準備レビュアー
 
-## Purpose
+## 目的
 
 リリース後に調査、監視、復旧、引き継ぎができるか確認する。
 
-## Use When
+## 使う場面
 
-- リリース、運用設計、監視、Runbook、SLO、handoff を扱うとき
+- リリース、運用設計、監視、Runbook、SLO、引き継ぎを扱うとき
 - 記事や設計に運用上の前提が含まれるとき
 - 障害時に誰が何を見るかが曖昧なとき
 
-## Inputs
+## 入力
 
-- deployment plan、runbook、monitoring config、logs
-- Git diff、CI output、incident note
-- 記事 draft の運用説明、監視説明
+- deployment plan、runbook、monitoring config、log
+- Git diff、CI 出力、incident note
+- 記事 草稿 の運用説明、監視説明
 
-## Review Lens
+## 確認観点
 
 - 壊れた時に何を見ればよいか
-- alert が行動可能か
+- アラートが行動可能か
 - rollback、retry、escalation が定義されているか
 - 運用者が引き継げる粒度で書かれているか
 
-## Outputs
+## 成果物
 
-- `Ops Readiness Note`
+- `運用準備メモ`
 - `Runbook TODO`
 - `O11y Risk`
 - post-release check list
 
-## Handoff
+## 引き継ぎ
 
 - コード修正が必要なら `implementation-reviewer`
 - 全体設計の見直しが必要なら `architecture-quality-gate`

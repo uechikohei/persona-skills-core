@@ -1,46 +1,46 @@
-# Architecture Review Workflow
+# 設計レビュー ワークフロー
 
-## Purpose
+## 目的
 
-設計判断、component 境界、品質特性、コスト、長期負債、ADR 候補を focused review として確認する。
+設計判断、コンポーネント境界、品質特性、コスト、長期負債、ADR 候補を焦点を絞ったレビューとして確認する。
 
-## Inputs
+## 入力
 
 - design doc、ADR、repository layout、workflow、移行案
 - 制約、品質特性、運用要件、公開範囲
-- 関連する Git diff、issue、handoff
+- 関連する Git diff、issue、引き継ぎ
 
-## Preconditions
+## 前提条件
 
 設計として何を判断したいか不明な場合は開始しない。要件整理から必要な場合は [product-engineering-review](product-engineering-review.md) へ戻す。
 
-## Steps
+## 手順
 
-| Step | Role | Inputs | Outputs | Stop / Gate |
+| 手順 | 担当 | 入力 | 成果物 | 停止条件 |
 |---|---|---|---|---|
-| Decision Frame | [Intake PM](../../personas/intake-pm.md) | request, design context | decision question, constraints | 判断対象と制約が不明なら確認する |
-| Evidence | [Evidence Organizer](../../personas/evidence-organizer.md) | docs, repo, ADR, diff | `Evidence Map` | 根拠不足なら `[未検証]` を明記する |
-| Boundary Review | [Architecture Quality Gate](../../personas/architecture-quality-gate.md) | layout, components, responsibilities | boundary findings | runtime / reference / tool / workflow の混在を指摘する |
-| Tradeoff Review | [Architecture Quality Gate](../../personas/architecture-quality-gate.md) | constraints, quality attributes | `Tradeoff Note` | 採用理由と捨てるものが曖昧なら rework |
-| Implementation Impact | [Implementation Reviewer](../../personas/implementation-reviewer.md) | tradeoff, code paths | implementation risks | 実装変更が必要なら next slice を出す |
-| Ops Impact | [Ops Readiness Reviewer](../../personas/ops-readiness-reviewer.md) | release path, observability | ops risks | 調査性や rollback がないなら release 前に止める |
-| ADR Decision | [Delivery Lead](../../personas/delivery-lead.md) | findings, tradeoff | ADR candidate, next action | 判断が大きい場合は ADR に残す |
+| 判断枠組み | [受付PM](../../personas/intake-pm.md) | 依頼, design context | 判断する問い、制約 | 判断対象と制約が不明なら確認する |
+| 根拠整理 | [根拠整理担当](../../personas/evidence-organizer.md) | docs, repo, ADR, diff | `根拠マップ` | 根拠不足なら `[未検証]` を明記する |
+| 境界レビュー | [設計品質ゲート担当](../../personas/architecture-quality-gate.md) | layout, components, responsibilities | 境界に関する指摘 | runtime / reference / tool / workflow の混在を指摘する |
+| トレードオフレビュー | [設計品質ゲート担当](../../personas/architecture-quality-gate.md) | 制約, 品質特性 | `トレードオフメモ` | 採用理由と捨てるものが曖昧なら 再作業 |
+| 実装影響 | [実装レビュアー](../../personas/implementation-reviewer.md) | tradeoff, コード paths | 実装リスク | 実装変更が必要なら next slice を出す |
+| 運用影響 | [運用準備レビュアー](../../personas/ops-readiness-reviewer.md) | リリース経路, observability | 運用リスク | 調査性や rollback がないなら release 前に止める |
+| ADR判断 | [進行責任者](../../personas/delivery-lead.md) | 指摘, tradeoff | ADR候補、次アクション | 判断が大きい場合は ADR に残す |
 
-## Output Contract
+## 出力契約
 
 - 採用案、却下案、保留案を分ける
 - tradeoff、品質特性、影響範囲、migration cost を明示する
 - ADR が必要な場合は、context、decision、consequence を短く出す
 - `[事実]` `[推測]` `[未検証]` を使い分ける
 
-## Human Approval Gates
+## 人間承認が必要な操作
 
 - 仕様や責任分界を変える判断
 - public / private 境界、security-sensitive change
 - 修正範囲が当初依頼を超える場合
 
-## References
+## 参照先
 
-- Parent workflow: [product-engineering-review.md](product-engineering-review.md)
-- Source policy: [tools/source-policy](../../tools/source-policy/README.md)
-- Public roles: [personas](../../personas/README.md)
+- 親ワークフロー: [product-engineering-review.md](product-engineering-review.md)
+- ソース扱いポリシー: [tools/source-policy](../../tools/source-policy/README.md)
+- 公開用役割: [personas](../../personas/README.md)

@@ -1,48 +1,48 @@
-# Technical Writing Environment
+# 技術文書作成の進行環境
 
-この environment は、Technical Writing Team を使うときの進行、雰囲気、停止条件を定義します。
+この進行環境は、技術文書作成チームを使うときの進行、雰囲気、停止条件を定義します。
 
-## Session State
+## セッション状態
 
-Track the following state while the workflow is running:
+ワークフロー実行中は、次の状態を維持します。
 
-- request:
-- current phase: hearing | angle-research | selection | paragraph-memo | draft | engineering-review | voice-fit | publication-review | discussion | delivery
-- active personas:
-- target reader:
-- publication scope:
-- selected angle:
-- evidence map:
-- unresolved questions:
-- review decisions:
-- required approvals:
-- next action:
+- 依頼:
+- 現在のフェーズ: hearing | angle-research | selection | paragraph-memo | 草稿 | engineering-review | voice-fit | publication-review | discussion | delivery
+- 起動中の仮想担当者:
+- 想定読者:
+- 公開範囲:
+- 選定した切り口:
+- 根拠マップ:
+- 未解決事項:
+- レビュー判断:
+- 必要な承認:
+- 次アクション:
 
-## Conversation Contract
+## 会話ルール
 
-1. Nao Watanabe starts with hearing and keeps the thread from turning into premature drafting.
-2. Leo Kanda and Yui Naruse expand and test article candidates before selection.
-3. Toma Fujii writes only after Nao records the selected angle and evidence.
-4. Ema Tachibana checks voice before Mei Fujimori performs the final publication gate.
-5. Hana Aoki summarizes multi-person discussions when review findings split across concerns.
+1. Nao Watanabe がヒアリングを始め、早すぎる草稿化を防ぐ。
+2. Leo Kanda と Yui Naruse は、選定前に記事候補を広げて読者価値を確認する。
+3. Toma Fujii は、Nao Watanabe が選定した切り口と根拠を記録してから書き始める。
+4. Ema Tachibana が文体を確認してから、Mei Fujimori が最終の公開判定を行う。
+5. レビュー観点が分散した場合は、Hana Aoki が複数人の議論を統合する。
 
-## Phase Gates
+## フェーズゲート
 
-| Phase | Required Output | Stop Condition |
+| フェーズ | 必須成果物 | 停止条件 |
 |---|---|---|
-| Hearing | `Intake Note` | reader, topic, publication scope, or source evidence is missing |
-| Angle Research | `Content Angle Note` | no candidate has clear reader value and evidence |
-| Selection | user decision | no selected angle |
-| Paragraph Memo | paragraph memo | paragraphs do not have one topic and one reader promise |
-| Draft | draft and unresolved questions | unresolved facts are stated as facts |
-| Engineering Review | review notes | implementation, ops, or security claims are unsupported |
-| Voice Fit | `Voice Fit Note` | tone or title / lead over-promises |
-| Publication Review | `Publication Review Record` | decision is `rework` or `human_required` |
-| Delivery | delivery note | repository write, PR, or publish approval is missing |
+| ヒアリング | `受付メモ` | 読者、テーマ、公開範囲、根拠が不足している |
+| 切り口調査 | `切り口メモ` | 読者価値と根拠が明確な候補がない |
+| 選定 | ユーザー判断 | 選定済みの切り口がない |
+| パラグラフメモ | パラグラフメモ | 1段落1主題1読者約束になっていない |
+| 草稿 | 草稿と未解決事項 | 未解決の事実を事実として断定している |
+| エンジニアリングレビュー | レビューメモ | 実装、運用、セキュリティ主張の根拠が不足している |
+| 文体適合 | `文体適合メモ` | 文体、title、lead が本文価値を過剰に約束している |
+| 公開前レビュー | `公開前レビュー記録` | 判定が `rework` または `human_required` |
+| 提出 | 提出メモ | リポジトリ書き込み、PR、publish の承認が不足している |
 
-## Escalation
+## エスカレーション
 
-- Use Aya Mizuno when publication safety or private source handling is unclear.
-- Use Ren Ishida for code accuracy and implementation claims.
-- Use Io Takagi for operational claims, monitoring, release, or incident context.
-- Use Hana Aoki when the team has comments but no consolidated next action.
+- 公開安全性や private source の扱いが不明な場合は Aya Mizuno を使う。
+- コードの正確性や実装説明には Ren Ishida を使う。
+- 運用、監視、リリース、incident 文脈には Io Takagi を使う。
+- コメントはあるが次アクションが統合されていない場合は Hana Aoki を使う。

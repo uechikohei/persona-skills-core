@@ -1,45 +1,45 @@
-# Ops Readiness Review Workflow
+# 運用準備レビュー ワークフロー
 
-## Purpose
+## 目的
 
-リリース、監視、ログ、Runbook、SLO、rollback、handoff を focused review として確認する。
+リリース、監視、ログ、Runbook、SLO、rollback、引き継ぎを焦点を絞ったレビューとして確認する。
 
-## Inputs
+## 入力
 
-- deployment plan、runbook、monitoring config、logs、incident note
-- Git diff、CI output、release note、handoff
+- deployment plan、runbook、monitoring config、log、incident note
+- Git diff、CI 出力、release note、引き継ぎ
 - 運用者、確認先、rollback path、post-release check
 
-## Preconditions
+## 前提条件
 
-運用対象や release path が不明な場合は開始しない。要件整理から必要な場合は [product-engineering-review](product-engineering-review.md) へ戻す。
+運用対象や リリース経路 が不明な場合は開始しない。要件整理から必要な場合は [product-engineering-review](product-engineering-review.md) へ戻す。
 
-## Steps
+## 手順
 
-| Step | Role | Inputs | Outputs | Stop / Gate |
+| 手順 | 担当 | 入力 | 成果物 | 停止条件 |
 |---|---|---|---|---|
-| Scope | [Intake PM](../../personas/intake-pm.md) | request, release context | ops review scope | 対象 system と release path が不明なら確認する |
-| Evidence | [Evidence Organizer](../../personas/evidence-organizer.md) | runbook, logs, CI, configs | `Evidence Map` | private log は source policy に従って扱う |
-| Observability | [Ops Readiness Reviewer](../../personas/ops-readiness-reviewer.md) | logs, metrics, alerts | o11y findings | alert が行動不能なら rework |
-| Runbook | [Ops Readiness Reviewer](../../personas/ops-readiness-reviewer.md) | runbook, failure modes | `Runbook TODO` | rollback、retry、escalation がないなら release 前に止める |
-| Release Risk | [Architecture Quality Gate](../../personas/architecture-quality-gate.md) | findings, constraints | release risks | 設計判断が必要なら ADR 候補へ送る |
-| Handoff | [Stakeholder Mapper](../../personas/stakeholder-mapper.md), [Delivery Lead](../../personas/delivery-lead.md) | findings, owners | confirmation path, next action | customer-facing impact がある場合は human approval |
+| 範囲整理 | [受付PM](../../personas/intake-pm.md) | 依頼, リリース文脈 | ops レビュー範囲 | 対象 system と リリース経路 が不明なら確認する |
+| 根拠整理 | [根拠整理担当](../../personas/evidence-organizer.md) | runbook, log, CI, configs | `根拠マップ` | private log は ソース扱いポリシーに従って扱う |
+| 監視・観測性 | [運用準備レビュアー](../../personas/ops-readiness-reviewer.md) | ログ, メトリクス, アラート | O11y指摘 | アラートが行動不能なら 再作業 |
+| Runbook | [運用準備レビュアー](../../personas/ops-readiness-reviewer.md) | runbook, 失敗モード | `Runbook TODO` | rollback、retry、escalation がないなら release 前に止める |
+| リリースリスク | [設計品質ゲート担当](../../personas/architecture-quality-gate.md) | 指摘, 制約 | release risks | 設計判断が必要なら ADR 候補へ送る |
+| 引き継ぎ | [関係者整理担当](../../personas/stakeholder-mapper.md), [進行責任者](../../personas/delivery-lead.md) | 指摘, 担当者 | 確認経路, next action | 利用者向け 影響 がある場合は人間承認|
 
-## Output Contract
+## 出力契約
 
-- `Ops Readiness Note` を出す
+- `運用準備メモ` を出す
 - 監視、ログ、Runbook、rollback、post-release check を分ける
 - 誰が何を見て、いつ判断するかを明示する
 - `[事実]` `[推測]` `[未検証]` を使い分ける
 
-## Human Approval Gates
+## 人間承認が必要な操作
 
-- cloud change、customer-facing system、external write
+- cloud変更、利用者向け system、外部書き込み
 - rollback / release の実行
 - incident や private log の転記
 
-## References
+## 参照先
 
-- Parent workflow: [product-engineering-review.md](product-engineering-review.md)
-- Source policy: [tools/source-policy](../../tools/source-policy/README.md)
-- Public roles: [personas](../../personas/README.md)
+- 親ワークフロー: [product-engineering-review.md](product-engineering-review.md)
+- ソース扱いポリシー: [tools/source-policy](../../tools/source-policy/README.md)
+- 公開用役割: [personas](../../personas/README.md)
