@@ -8,7 +8,7 @@ Persona Skills Core は、Codex / Claude Code から共通利用する clean ski
 
 初期設計中です。
 
-この repository は clean core です。著作権が絡むキャラクター由来 persona、個人ローカル path、raw log、private source、PDF 本文は入れません。個人用 persona や環境設定は custom pack として別 repository で重ねます。
+この repository は、ブログや公開記事から参照できる公開前提の core library です。個人や組織ごとの仮想担当者、環境設定、source routing は custom pack として別 repository から重ねられます。
 
 ## Concepts
 
@@ -18,7 +18,7 @@ Persona Skills Core は、Codex / Claude Code から共通利用する clean ski
 | Workflow | skill を実行する運用手順書。確認順、担当 persona、成果物、停止条件を定義する |
 | Persona | 作業に必要な役割と判断観点を持つ仮想担当者 |
 | Tool | 複数 workflow で再利用する policy、checklist、script、template |
-| Custom Pack | 個人用 persona、environment、source routing を clean core に重ねる拡張 |
+| Custom Pack | 仮想担当者、environment、source routing を core library に重ねる拡張 |
 
 ## Flow
 
@@ -72,7 +72,7 @@ Core skill の途中から安全に開始できる場合だけ使う直行入口
 
 ## Initial Personas
 
-初期版では、著作権リスクのない汎用 persona / role lens と clean 用の架空 team / environment を [personas/](personas/README.md) に置いています。
+初期版では、汎用的な仮想担当者と公開用の架空 team / environment を [personas/](personas/README.md) に置いています。
 
 | Team | Use When |
 |---|---|
@@ -192,6 +192,6 @@ Codex plugin / skill symlink、Claude Code skill symlink の検証では `--home
 - workflow に実行順、担当 persona、成果物、停止条件を書く
 - persona 本文は skill ごとに重複させない
 - team は persona の組み合わせ、environment は進行状態・会話契約・停止条件を定義する
-- local path、raw log、secret、PDF 本文は skill / workflow に書かない
-- 著作権が絡む実キャラクター由来 persona は clean core に入れない
-- custom persona、environment、PDF / local source routing は custom pack 側に置く
+- 公開前提の core library として、再利用できる skill / workflow / persona を保つ
+- 環境差分、source routing、組織や個人に閉じた仮想担当者は custom pack 側で扱う
+- skill / workflow には、参照入口、手順、成果物、停止条件を中心に書く
