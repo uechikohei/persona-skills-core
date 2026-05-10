@@ -1,0 +1,3 @@
+interface:
+  display_name: "Publication Review"
+  short_description: "Gate public documents for evidence, tone, safety, and accuracy"

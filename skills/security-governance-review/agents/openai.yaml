@@ -1,0 +1,3 @@
+interface:
+  display_name: "Security Governance Review"
+  short_description: "Review secrets, permissions, AI use, copyright, and public safety"

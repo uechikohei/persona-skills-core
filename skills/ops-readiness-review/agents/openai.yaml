@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ops Readiness Review"
+  short_description: "Review release, monitoring, rollback, runbook, and handoff readiness"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Meeting Action Review"
+  short_description: "Turn notes and handoffs into decisions, TODOs, and follow-ups"

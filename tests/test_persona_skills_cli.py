@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import tempfile
@@ -208,6 +209,124 @@ class PersonaSkillsCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("error", result.stderr)
         self.assertIn("destination already exists", result.stderr)
+
+    def test_install_codex_plugin_dry_run_does_not_write(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            home = Path(tmpdir)
+
+            result = self.run_cli(
+                "install-codex-plugin",
+                "--dry-run",
+                "--home",
+                str(home),
+            )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("[dry-run] install Codex plugin symlink", result.stdout)
+        self.assertIn("codex-plugin marketplace: [dry-run] changed", result.stdout)
+        self.assertFalse((home / ".codex" / "plugins" / "persona-skills").exists())
+        self.assertFalse((home / ".agents" / "plugins" / "marketplace.json").exists())
+
+    def test_install_codex_plugin_apply_is_idempotent_and_status_reports_setup(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            home = Path(tmpdir)
+            plugin_link = home / ".codex" / "plugins" / "persona-skills"
+            cache_link = (
+                home
+                / ".codex"
+                / "plugins"
+                / "cache"
+                / "persona-skills-local"
+                / "persona-skills"
+                / "local"
+            )
+            marketplace_path = home / ".agents" / "plugins" / "marketplace.json"
+            config_path = home / ".codex" / "config.toml"
+
+            install = self.run_cli(
+                "install-codex-plugin",
+                "--apply",
+                "--home",
+                str(home),
+            )
+            reinstall = self.run_cli(
+                "install-codex-plugin",
+                "--apply",
+                "--home",
+                str(home),
+            )
+            status = self.run_cli(
+                "codex-plugin-status",
+                "--home",
+                str(home),
+            )
+            plugin_link_is_symlink = plugin_link.is_symlink()
+            cache_link_is_symlink = cache_link.is_symlink()
+            plugin_link_target = plugin_link.resolve(strict=False)
+            cache_link_target = cache_link.resolve(strict=False)
+            marketplace = json.loads(marketplace_path.read_text(encoding="utf-8"))
+            config = config_path.read_text(encoding="utf-8")
+
+        self.assertEqual(install.returncode, 0, install.stderr)
+        self.assertEqual(reinstall.returncode, 0, reinstall.stderr)
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertIn("codex-plugin config: unchanged", reinstall.stdout)
+        self.assertTrue(plugin_link_is_symlink)
+        self.assertTrue(cache_link_is_symlink)
+        self.assertEqual(plugin_link_target, REPO_ROOT)
+        self.assertEqual(cache_link_target, REPO_ROOT)
+        self.assertEqual(marketplace["name"], "persona-skills-local")
+        self.assertEqual(marketplace["plugins"][0]["name"], "persona-skills")
+        self.assertEqual(
+            marketplace["plugins"][0]["source"]["path"],
+            "./.codex/plugins/persona-skills",
+        )
+        self.assertEqual(
+            marketplace["plugins"][0]["policy"]["installation"],
+            "INSTALLED_BY_DEFAULT",
+        )
+        self.assertIn("[marketplaces.persona-skills-local]", config)
+        self.assertIn('[plugins."persona-skills@persona-skills-local"]', config)
+        self.assertIn("plugin symlink: linked", status.stdout)
+        self.assertIn("config plugin: enabled", status.stdout)
+
+    def test_uninstall_codex_plugin_removes_managed_setup(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            home = Path(tmpdir)
+            plugin_link = home / ".codex" / "plugins" / "persona-skills"
+            marketplace_path = home / ".agents" / "plugins" / "marketplace.json"
+            config_path = home / ".codex" / "config.toml"
+
+            install = self.run_cli(
+                "install-codex-plugin",
+                "--apply",
+                "--home",
+                str(home),
+            )
+            uninstall = self.run_cli(
+                "uninstall-codex-plugin",
+                "--apply",
+                "--home",
+                str(home),
+            )
+            status = self.run_cli(
+                "codex-plugin-status",
+                "--home",
+                str(home),
+            )
+            plugin_link_exists = plugin_link.exists()
+            marketplace = json.loads(marketplace_path.read_text(encoding="utf-8"))
+            config = config_path.read_text(encoding="utf-8")
+
+        self.assertEqual(install.returncode, 0, install.stderr)
+        self.assertEqual(uninstall.returncode, 0, uninstall.stderr)
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertFalse(plugin_link_exists)
+        self.assertEqual(marketplace["plugins"], [])
+        self.assertNotIn("persona-skills", config)
+        self.assertIn("plugin symlink: absent", status.stdout)
 
 
 if __name__ == "__main__":
