@@ -6,27 +6,27 @@
 
 ## 中核スキル
 
-| スキル | 接続先 |
-|---|---|
-| [technical-writing](technical-writing/SKILL.md) | `workflows/editorial/technical-writing.md`, `personas/teams/technical-writing.md` |
-| [product-engineering-review](product-engineering-review/SKILL.md) | `workflows/engineering/product-engineering-review.md`, `personas/teams/product-engineering-review.md` |
-| [project-advisory](project-advisory/SKILL.md) | `workflows/advisory/project-advisory.md`, `personas/teams/project-advisory.md` |
+| スキル | 概要 | 接続先 |
+|---|---|---|
+| [technical-writing](technical-writing/SKILL.md) | 技術記事、README、設計メモ、公開用技術文書の候補化、構成、草稿、公開前確認を進める | `workflows/editorial/technical-writing.md`, `personas/teams/technical-writing.md` |
+| [product-engineering-review](product-engineering-review/SKILL.md) | 要件、UX、実装、設計、運用、安全性をまとめて確認する | `workflows/engineering/product-engineering-review.md`, `personas/teams/product-engineering-review.md` |
+| [project-advisory](project-advisory/SKILL.md) | 業務プロジェクトの進め方、証跡整理、確認先、リスク、次アクションを整理する | `workflows/advisory/project-advisory.md`, `personas/teams/project-advisory.md` |
 
 ## 直行スキル
 
 中核スキルの途中から安全に開始できる場合だけ使う直行入口です。
 
-| スキル | 接続先 |
-|---|---|
-| [publication-review](publication-review/SKILL.md) | `workflows/editorial/publication-review.md` |
-| [content-angle-research](content-angle-research/SKILL.md) | `workflows/editorial/content-angle-research.md` |
-| [article-drafting](article-drafting/SKILL.md) | `workflows/editorial/article-drafting.md` |
-| [implementation-review](implementation-review/SKILL.md) | `workflows/engineering/implementation-review.md` |
-| [architecture-review](architecture-review/SKILL.md) | `workflows/engineering/architecture-review.md` |
-| [security-governance-review](security-governance-review/SKILL.md) | `workflows/engineering/security-governance-review.md` |
-| [ops-readiness-review](ops-readiness-review/SKILL.md) | `workflows/engineering/ops-readiness-review.md` |
-| [stakeholder-alignment](stakeholder-alignment/SKILL.md) | `workflows/advisory/stakeholder-alignment.md` |
-| [meeting-action-review](meeting-action-review/SKILL.md) | `workflows/advisory/meeting-action-review.md` |
+| スキル | 概要 | 接続先 |
+|---|---|---|
+| [publication-review](publication-review/SKILL.md) | 草稿や提案を、根拠、技術妥当性、文体、公開安全性の観点で確認する | `workflows/editorial/publication-review.md` |
+| [content-angle-research](content-angle-research/SKILL.md) | 技術記事や公開物の候補、切り口、読者価値、title / lead 素材を整理する | `workflows/editorial/content-angle-research.md` |
+| [article-drafting](article-drafting/SKILL.md) | 選定済みテーマ、根拠、読者像から paragraph memo、outline、draft を作る | `workflows/editorial/article-drafting.md` |
+| [implementation-review](implementation-review/SKILL.md) | コード差分、責務分離、命名、エラー処理、テスト、保守性を focused review する | `workflows/engineering/implementation-review.md` |
+| [architecture-review](architecture-review/SKILL.md) | 設計判断、component 境界、品質特性、コスト、長期負債、ADR 候補を確認する | `workflows/engineering/architecture-review.md` |
+| [security-governance-review](security-governance-review/SKILL.md) | secret、権限、公開安全性、AI利用、著作権、private source の扱いを確認する | `workflows/engineering/security-governance-review.md` |
+| [ops-readiness-review](ops-readiness-review/SKILL.md) | リリース、監視、ログ、Runbook、SLO、rollback、handoff を確認する | `workflows/engineering/ops-readiness-review.md` |
+| [stakeholder-alignment](stakeholder-alignment/SKILL.md) | 確認先、確認順、合意形成、期待値調整、説明方針を整理する | `workflows/advisory/stakeholder-alignment.md` |
+| [meeting-action-review](meeting-action-review/SKILL.md) | meeting note、review thread、handoff から決定事項、未決事項、TODO、確認先を整理する | `workflows/advisory/meeting-action-review.md` |
 
 ## 配置ルール
 

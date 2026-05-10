@@ -94,37 +94,24 @@ python3 scripts/persona-skills.py install-claude-skills --apply
 <details>
 <summary>スキルと仮想担当者の一覧</summary>
 
-主なスキル:
+各スキルの概要と接続先は [skills/README.md](skills/README.md) を参照してください。
 
-- [technical-writing](skills/technical-writing/SKILL.md)
-- [product-engineering-review](skills/product-engineering-review/SKILL.md)
-- [project-advisory](skills/project-advisory/SKILL.md)
-- [publication-review](skills/publication-review/SKILL.md)
-- [implementation-review](skills/implementation-review/SKILL.md)
-- [architecture-review](skills/architecture-review/SKILL.md)
-- [security-governance-review](skills/security-governance-review/SKILL.md)
-- [ops-readiness-review](skills/ops-readiness-review/SKILL.md)
-- [stakeholder-alignment](skills/stakeholder-alignment/SKILL.md)
-- [meeting-action-review](skills/meeting-action-review/SKILL.md)
-
-主なチーム:
-
-- [プロダクトエンジニアリングレビューチーム](personas/teams/product-engineering-review.md)
-- [技術文書作成チーム](personas/teams/technical-writing.md)
-- [プロジェクト相談チーム](personas/teams/project-advisory.md)
+仮想担当者とチームの一覧は [personas/README.md](personas/README.md) を参照してください。
 
 </details>
 
 <details>
 <summary>ディレクトリ構成</summary>
 
+`skills/` の概要は [skills/README.md](skills/README.md) を参照してください。
+
 ```text
-skills/
-workflows/
-personas/
-tools/
-scripts/
-tests/
+skills/      # Codex / Claude Code から見える入口
+workflows/   # 確認順、担当、成果物、停止条件
+personas/    # 仮想担当者、チーム、進行環境
+tools/       # ポリシー、チェックリスト、テンプレート
+scripts/     # Bootstrap CLI と検証スクリプト
+tests/       # CLI / 生成物のテスト
 ```
 
 </details>
