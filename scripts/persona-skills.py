@@ -448,6 +448,13 @@ def resolve_codex_skills_path(args: argparse.Namespace) -> Path:
     return home / ".codex" / "skills"
 
 
+def resolve_claude_skills_path(args: argparse.Namespace) -> Path:
+    if args.claude_skills_path:
+        return resolve_path(args.claude_skills_path)
+    home = resolve_path(args.home) if args.home else Path.home()
+    return home / ".claude" / "skills"
+
+
 def link_points_to(destination: Path, source: Path) -> bool:
     if not destination.is_symlink():
         return False
@@ -583,6 +590,75 @@ def command_codex_skills_status(args: argparse.Namespace) -> int:
     exit_code = 0
 
     print(f"codex skills path: {destination_root}")
+    for source in skill_dirs:
+        destination = destination_root / source.name
+        if link_points_to(destination, source):
+            status = "linked"
+        elif destination.exists() or destination.is_symlink():
+            status = "conflict"
+            exit_code = 1
+        else:
+            status = "absent"
+        print(f"  {source.name}: {status}")
+    return exit_code
+
+
+def command_install_claude_skills(args: argparse.Namespace) -> int:
+    repo_root = resolve_path(args.repo_root)
+    destination_root = resolve_claude_skills_path(args)
+    skill_dirs = discover_skill_dirs(repo_root)
+
+    if not skill_dirs:
+        print(f"claude-skills: no skills found under {repo_root / 'skills'}")
+        return 1
+
+    exit_code = 0
+    if not args.dry_run:
+        destination_root.mkdir(parents=True, exist_ok=True)
+
+    for source in skill_dirs:
+        destination = destination_root / source.name
+        result = install_skill_symlink(
+            source,
+            destination,
+            args.dry_run,
+            action="install Claude Code skill symlink",
+        )
+        print_skill_link_result(result)
+        if result.error:
+            exit_code = 1
+
+    return exit_code
+
+
+def command_uninstall_claude_skills(args: argparse.Namespace) -> int:
+    repo_root = resolve_path(args.repo_root)
+    destination_root = resolve_claude_skills_path(args)
+    skill_dirs = discover_skill_dirs(repo_root)
+
+    exit_code = 0
+    for source in skill_dirs:
+        destination = destination_root / source.name
+        result = uninstall_skill_symlink(
+            source,
+            destination,
+            args.dry_run,
+            action="uninstall Claude Code skill symlink",
+        )
+        print_skill_link_result(result)
+        if result.error:
+            exit_code = 1
+
+    return exit_code
+
+
+def command_claude_skills_status(args: argparse.Namespace) -> int:
+    repo_root = resolve_path(args.repo_root)
+    destination_root = resolve_claude_skills_path(args)
+    skill_dirs = discover_skill_dirs(repo_root)
+    exit_code = 0
+
+    print(f"claude skills path: {destination_root}")
     for source in skill_dirs:
         destination = destination_root / source.name
         if link_points_to(destination, source):
@@ -1074,6 +1150,17 @@ def add_codex_skill_arguments(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def add_claude_skill_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--home",
+        help="home directory used for default Claude Code skills path",
+    )
+    parser.add_argument(
+        "--claude-skills-path",
+        help="override Claude Code skills directory path",
+    )
+
+
 def add_codex_plugin_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--home",
@@ -1172,6 +1259,29 @@ def build_parser() -> argparse.ArgumentParser:
     add_codex_skill_arguments(codex_uninstall)
     add_write_arguments(codex_uninstall)
     codex_uninstall.set_defaults(func=command_uninstall_codex_skills)
+
+    claude_status = subparsers.add_parser(
+        "claude-skills-status",
+        help="show native Claude Code skill symlink status",
+    )
+    add_claude_skill_arguments(claude_status)
+    claude_status.set_defaults(func=command_claude_skills_status)
+
+    claude_install = subparsers.add_parser(
+        "install-claude-skills",
+        help="symlink repo skills into the native Claude Code skills directory",
+    )
+    add_claude_skill_arguments(claude_install)
+    add_write_arguments(claude_install)
+    claude_install.set_defaults(func=command_install_claude_skills)
+
+    claude_uninstall = subparsers.add_parser(
+        "uninstall-claude-skills",
+        help="remove native Claude Code skill symlinks created from this repo",
+    )
+    add_claude_skill_arguments(claude_uninstall)
+    add_write_arguments(claude_uninstall)
+    claude_uninstall.set_defaults(func=command_uninstall_claude_skills)
 
     codex_plugin_status = subparsers.add_parser(
         "codex-plugin-status",

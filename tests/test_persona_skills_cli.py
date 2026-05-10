@@ -210,6 +210,89 @@ class PersonaSkillsCliTests(unittest.TestCase):
         self.assertIn("error", result.stderr)
         self.assertIn("destination already exists", result.stderr)
 
+    def test_install_claude_skills_dry_run_does_not_write_symlinks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            target_root = Path(tmpdir) / "skills"
+
+            result = self.run_cli(
+                "install-claude-skills",
+                "--dry-run",
+                "--claude-skills-path",
+                str(target_root),
+            )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("technical-writing", result.stdout)
+        self.assertIn("[dry-run] install Claude Code skill symlink", result.stdout)
+        self.assertFalse((target_root / "technical-writing").exists())
+
+    def test_install_claude_skills_apply_is_idempotent_and_uninstall_removes_links(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            target_root = Path(tmpdir) / "skills"
+            technical_writing = target_root / "technical-writing"
+            expected_source = REPO_ROOT / "skills" / "technical-writing"
+
+            install = self.run_cli(
+                "install-claude-skills",
+                "--apply",
+                "--claude-skills-path",
+                str(target_root),
+            )
+            installed_is_symlink = technical_writing.is_symlink()
+            installed_target = technical_writing.resolve(strict=False)
+            reinstall = self.run_cli(
+                "install-claude-skills",
+                "--apply",
+                "--claude-skills-path",
+                str(target_root),
+            )
+            status = self.run_cli(
+                "claude-skills-status",
+                "--claude-skills-path",
+                str(target_root),
+            )
+            uninstall = self.run_cli(
+                "uninstall-claude-skills",
+                "--apply",
+                "--claude-skills-path",
+                str(target_root),
+            )
+            uninstalled_exists = technical_writing.exists()
+
+        self.assertEqual(install.returncode, 0, install.stderr)
+        self.assertEqual(reinstall.returncode, 0, reinstall.stderr)
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertEqual(uninstall.returncode, 0, uninstall.stderr)
+        self.assertIn("unchanged", reinstall.stdout)
+        self.assertIn("technical-writing: linked", status.stdout)
+        self.assertTrue(installed_is_symlink)
+        self.assertEqual(
+            installed_target,
+            expected_source.resolve(strict=False),
+        )
+        self.assertFalse(uninstalled_exists)
+
+    def test_install_claude_skills_refuses_existing_unmanaged_destination(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            target_root = Path(tmpdir) / "skills"
+            conflict = target_root / "technical-writing"
+            conflict.mkdir(parents=True)
+
+            result = self.run_cli(
+                "install-claude-skills",
+                "--apply",
+                "--claude-skills-path",
+                str(target_root),
+            )
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("error", result.stderr)
+        self.assertIn("destination already exists", result.stderr)
+
     def test_install_codex_plugin_dry_run_does_not_write(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             home = Path(tmpdir)
