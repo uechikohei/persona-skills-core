@@ -1,4 +1,4 @@
-# Persona Skills Core
+# persona-skills-core
 
 Codex / Claude Code から共通利用する、公開用のペルソナ駆動スキルライブラリです。
 
