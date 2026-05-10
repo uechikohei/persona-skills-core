@@ -107,7 +107,32 @@ python3 scripts/persona-skills.py install-codex-plugin --apply
 python3 scripts/persona-skills.py uninstall-codex-plugin --dry-run
 ```
 
-Codex の `/` は slash command 一覧であり、`~/.codex/skills/` の skill がそのまま `/skill-name` として表示される前提ではありません。Codex で明示呼び出し UX を確認する場合は、plugin 登録後に Codex を再起動し、plugin / skill mention の候補から Persona Skills が見えることを確認します。
+Codex での通常セットアップは次です。
+
+```bash
+python3 scripts/persona-skills.py install-codex-plugin --apply
+python3 scripts/persona-skills.py codex-plugin-status
+```
+
+期待値:
+
+- `manifest: present`
+- `plugin symlink: linked`
+- `plugin cache symlink: linked`
+- `marketplace entry: present`
+- `config marketplace: present`
+- `config plugin: enabled`
+
+Codex の `/` は slash command 一覧であり、Persona Skills の一覧確認には使いません。Codex で明示呼び出し UX を確認する場合は、plugin 登録後に Codex を再起動し、入力欄で `$` を押して skill mention 候補を開きます。
+
+```text
+$
+```
+
+期待値:
+
+- `persona-skills:technical-writing` などの Persona Skills が候補に出る
+- 選択後、対象 skill の `SKILL.md` が読まれる
 
 Codex skill directory への symlink 登録状態は次で確認します。これは skill discovery の互換確認用です。
 
@@ -125,6 +150,37 @@ python3 scripts/persona-skills.py claude-skills-status
 python3 scripts/persona-skills.py install-claude-skills --dry-run
 python3 scripts/persona-skills.py install-claude-skills --apply
 python3 scripts/persona-skills.py uninstall-claude-skills --dry-run
+```
+
+Claude Code での通常セットアップは次です。
+
+```bash
+python3 scripts/persona-skills.py install-claude-skills --apply
+python3 scripts/persona-skills.py claude-skills-status
+```
+
+期待値:
+
+- `technical-writing: linked`
+- 他の Persona Skills も `linked`
+- `conflict` が出ない
+
+Claude Code では、登録後に Claude Code を再起動し、入力欄で `/` を押して slash skill 候補を開きます。
+
+```text
+/
+```
+
+期待値:
+
+- `/technical-writing` が候補に出る
+- `/product-engineering-review` など他の Persona Skills も候補に出る
+
+最小動作確認プロンプト:
+
+```text
+technical-writing を使って、READMEレビューの進め方を提案してください。
+参照した Persona Skills のローカルpathも2件以上書いてください。
 ```
 
 検証では `--codex-path` と `--claude-path` で一時 fixture file を指定します。
