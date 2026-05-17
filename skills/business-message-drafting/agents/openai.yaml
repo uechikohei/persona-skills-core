@@ -1,0 +1,3 @@
+interface:
+  display_name: "Business Message Drafting"
+  short_description: "Draft and refine Slack/chat/email messages with clear intent, audience, and politeness"

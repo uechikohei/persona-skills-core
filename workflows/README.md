@@ -27,6 +27,7 @@
 | [engineering/ops-readiness-review.md](engineering/ops-readiness-review.md) | リリース、監視、ログ、Runbook、rollback を確認する |
 | [advisory/stakeholder-alignment.md](advisory/stakeholder-alignment.md) | 確認先、確認順、合意形成、説明方針を整理する |
 | [advisory/meeting-action-review.md](advisory/meeting-action-review.md) | 会議メモ から決定事項、未決事項、TODO を整理する |
+| [editorial/business-message-drafting.md](editorial/business-message-drafting.md) | Slack / メール / chat 1 通について、相手・状況・必要なアクションを聞き取り、草稿または添削案を出す |
 
 ## 配置ルール
 
