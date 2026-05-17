@@ -27,6 +27,7 @@
 | [ops-readiness-review](ops-readiness-review/SKILL.md) | リリース、監視、ログ、Runbook、SLO、rollback、handoff を確認する | `workflows/engineering/ops-readiness-review.md` |
 | [stakeholder-alignment](stakeholder-alignment/SKILL.md) | 確認先、確認順、合意形成、期待値調整、説明方針を整理する | `workflows/advisory/stakeholder-alignment.md` |
 | [meeting-action-review](meeting-action-review/SKILL.md) | meeting note、review thread、handoff から決定事項、未決事項、TODO、確認先を整理する | `workflows/advisory/meeting-action-review.md` |
+| [business-message-drafting](business-message-drafting/SKILL.md) | Slack / メール / chat 1 通について、相手・状況・必要なアクションを聞き取り、結論先出し・事実意見分離・配慮表現を整えた草稿または添削案を出す | `workflows/editorial/business-message-drafting.md` |
 
 ## 配置ルール
 
