@@ -2,16 +2,16 @@
 
 Codex / Claude Code から共通利用する、公開用のペルソナ駆動スキルライブラリです。
 
-リポジトリ: https://github.com/uechikohei/persona-skills-core
+リポジトリ: https://github.com/kohei321dev/persona-skills-core
 
-このリポジトリは、[agent-config-core](https://github.com/uechikohei/agent-config-core) で配信するグローバル指示の任意拡張として使えます。プロジェクトごとにスキルやワークフローを重複登録せず、共通のスキル入口、ワークフロー、仮想担当者をまとめて参照できるようにします。
+このリポジトリは、[agent-config-core](https://github.com/kohei321dev/agent-config-core) で配信するグローバル指示の任意拡張として使えます。プロジェクトごとにスキルやワークフローを重複登録せず、共通のスキル入口、ワークフロー、仮想担当者をまとめて参照できるようにします。
 
 `agent-config-core` を使わず、このリポジトリの Bootstrap CLI だけで Codex / Claude Code に直接登録することもできます。
 
 ## クイックスタート
 
 ```bash
-git clone https://github.com/uechikohei/persona-skills-core.git
+git clone https://github.com/kohei321dev/persona-skills-core.git
 cd persona-skills-core
 python3 scripts/persona-skills.py install-codex-plugin --apply
 python3 scripts/persona-skills.py install-claude-skills --apply
